@@ -10,9 +10,9 @@ const DB = {
   // === DEFAULT DATA ===
   defaults: {
     siteConfig: {
-      churchName: 'GKRI Bethel',
+      churchName: 'GPdI Imanuel Pangkal Balam',
       tagline: 'Mengasihi, Melayani, Memberkati',
-      shortName: 'Bethel',
+      shortName: 'GPdI Imanuel',
       logo: '',
       favicon: '',
       primaryColor: '#1a3a5c',
@@ -20,14 +20,14 @@ const DB = {
       accentColor: '#e8c84a',
       fontFamily: 'Inter, sans-serif',
       language: 'id',
-      address: 'Jl. Merdeka No. 123, Jakarta',
-      phone: '(021) 1234-5678',
-      email: 'info@gkribethel.org',
+      address: 'V4XF+Q3F, Pasir Garam, Kec. Pangkal Balam, Kota Pangkal Pinang, Kepulauan Bangka Belitung 33172',
+      phone: '0851-9188-6439',
+      email: 'gpdiimanuelpb@gmail.com',
       socialMedia: {
-        facebook: 'https://facebook.com/gkribethel',
-        instagram: 'https://instagram.com/gkribethel',
-        youtube: 'https://youtube.com/@gkribethel',
-        whatsapp: 'https://wa.me/6281234567890'
+        facebook: 'https://facebook.com/gpdiimanuelpb',
+        instagram: 'https://instagram.com/gpdiimanuelpb',
+        youtube: 'https://youtube.com/@gpdiimanuelpb',
+        whatsapp: 'https://wa.me/6285191886439'
       },
       maintenanceMode: false,
       theme: 'light',
@@ -35,9 +35,9 @@ const DB = {
     },
 
     hero: {
-      title: 'Selamat Datang di GKRI Bethel',
-      subtitle: 'Rumah Rohani Keluarga Kristen yang Mengasihi dan Melayani',
-      description: 'Bersama kami bertumbuh dalam iman, pengharapan, dan kasih.',
+      title: 'Selamat Datang di GPdI Imanuel Pangkal Balam',
+      subtitle: 'Rumah Rohani yang Mengasihi dan Melayani',
+      description: 'Bersama kami bertumbuh dalam iman, pengharapan, dan kasih di bawah naungan kasih Kristus yang sempurna.',
       btnText: 'Jadwal Ibadah',
       btnLink: '#services',
       btn2Text: 'Tentang Kami',
@@ -47,9 +47,9 @@ const DB = {
     },
 
     about: {
-      title: 'Tentang GKRI Bethel',
+      title: 'Tentang GPdI Imanuel',
       subtitle: 'Sejarah & Visi Kami',
-      content: `GKRI Bethel adalah gereja yang berdiri sejak tahun 1985 dengan visi menjadi gereja yang relevan dan transformatif bagi generasi masa kini. Kami percaya bahwa gereja bukan hanya gedung, tetapi keluarga rohani di mana setiap orang dapat bertumbuh dalam kasih Kristus.\n\nVisi kami: Menjadi gereja yang mengasihi Tuhan, melayani sesama, dan memberkati bangsa.\n\nMisi kami:\n1. Memberitakan Injil kepada setiap jiwa\n2. Membina jemaat menjadi murid Kristus yang sejati\n3. Melayani kebutuhan sosial masyarakat\n4. Membangun generasi pemimpin rohani`,
+      content: `GPdI Imanuel Pangkal Balam adalah gereja Pantekosta yang melayani di wilayah Pangkal Balam, Kota Pangkal Pinang, Bangka Belitung. Gereja ini berkomitmen untuk menjadi terang dan garam bagi kota Pangkal Pinang, memberitakan Injil Yesus Kristus kepada setiap jiwa.`,
       image: '',
       vision: 'Menjadi gereja yang relevan dan transformatif, mengasihi Tuhan, melayani sesama, dan memberkati bangsa.',
       mission: [
@@ -59,10 +59,9 @@ const DB = {
         'Membangun generasi pemimpin rohani'
       ],
       staff: [
-        { id: 1, name: 'Pdt. Andreas Wijaya', role: 'Gembala Sidang', photo: '', bio: 'Melayani sejak 1995, lulusan STT Jakarta.' },
-        { id: 2, name: 'Pdt. Maria Kusuma', role: 'Wakil Gembala', photo: '', bio: 'Bertanggung jawab atas pembinaan jemaat dan pelayanan wanita.' },
-        { id: 3, name: 'Ev. Yohanes Pratama', role: 'Penginjil', photo: '', bio: 'Melayani di bidang penginjilan dan pemuridan.' },
-        { id: 4, name: 'Sdr. Daniel Hartono', role: 'Ketua Majelis', photo: '', bio: 'Memimpin majelis gereja dalam pengambilan keputusan.' }
+        { id: 1, name: 'Pdt. ...', role: 'Gembala Sidang', photo: '', bio: 'Melayani di GPdI Imanuel Pangkal Balam.' },
+        { id: 2, name: 'Pdt. ...', role: 'Wakil Gembala', photo: '', bio: 'Melayani pembinaan jemaat dan pelayanan.' },
+        { id: 3, name: 'Ev. ...', role: 'Penginjil', photo: '', bio: 'Melayani di bidang penginjilan dan pemuridan.' }
       ]
     },
 
@@ -70,9 +69,9 @@ const DB = {
       title: 'Jadwal Ibadah',
       subtitle: 'Mari Bergabung dalam Ibadah Kami',
       schedules: [
-        { id: 1, day: 'Minggu', name: 'Ibadah Raya Pagi', time: '07:00 - 09:00', description: 'Ibadah utama dengan khotbah dan pujian' },
-        { id: 2, day: 'Minggu', name: 'Ibadah Raya Sore', time: '17:00 - 19:00', description: 'Ibadah sore dengan suasana lebih santai' },
-        { id: 3, day: 'Rabu', name: 'Ibadah Doa & Penggembalaan', time: '19:00 - 21:00', description: 'Doa bersama dan penggembalaan jemaat' },
+        { id: 1, day: 'Minggu', name: 'Ibadah Raya', time: '08:00 - 11:00', description: 'Ibadah utama dengan khotbah dan pujian' },
+        { id: 2, day: 'Minggu', name: 'Ibadah Sore', time: '17:00 - 19:00', description: 'Ibadah sore dengan suasana santai' },
+        { id: 3, day: 'Rabu', name: 'Ibadah Doa', time: '19:00 - 20:00', description: 'Doa bersama dan penggembalaan jemaat' },
         { id: 4, day: 'Jumat', name: 'Ibadah Pemuda', time: '19:00 - 21:00', description: 'Ibadah khusus kaum muda kreatif' },
         { id: 5, day: 'Sabtu', name: 'Sekolah Minggu', time: '08:00 - 10:00', description: 'Ibadah anak-anak dengan pengajaran Alkitab' }
       ]
@@ -82,10 +81,10 @@ const DB = {
       title: 'Acara & Kegiatan',
       subtitle: 'Ikut Serta dalam Setiap Momen Berkat',
       items: [
-        { id: 1, title: 'Retreat Keluarga 2025', date: '2025-08-15', time: '07:00 - 17:00', location: 'Puncak, Bogor', description: 'Acara retreat keluarga dengan tema "Keluarga yang Berdoa". Berbagai kegiatan seru untuk seluruh anggota keluarga.', image: '', category: 'Keluarga', registrationLink: '#' },
-        { id: 2, title: 'Seminar Keuangan Kristen', date: '2025-07-20', time: '09:00 - 15:00', location: 'Aula Gereja', description: 'Belajar mengelola keuangan berdasarkan prinsip Alkitab bersama pembicara tamu.', image: '', category: 'Seminar', registrationLink: '#' },
-        { id: 3, title: 'Pelayanan Kesehatan Gratis', date: '2025-08-05', time: '08:00 - 14:00', location: 'Halaman Gereja', description: 'Pelayanan kesehatan gratis untuk masyarakat umum.', image: '', category: 'Sosial', registrationLink: '' },
-        { id: 4, title: 'Konser Pujian Natal', date: '2025-12-20', time: '18:00 - 21:00', location: 'GKRI Bethel', description: 'Konser natal dengan paduan suara dan orkestra dari berbagai gereja.', image: '', category: 'Natal', registrationLink: '#' }
+        { id: 1, title: 'Retreat Keluarga 2026', date: '2026-08-15', time: '07:00 - 17:00', location: 'Pangkal Pinang', description: 'Acara retreat keluarga. Berbagai kegiatan seru untuk seluruh anggota keluarga.', image: '', category: 'Keluarga', registrationLink: '' },
+        { id: 2, title: 'Seminar Keuangan Kristen', date: '2026-07-20', time: '09:00 - 15:00', location: 'Gedung Gereja', description: 'Belajar mengelola keuangan berdasarkan prinsip Alkitab.', image: '', category: 'Seminar', registrationLink: '' },
+        { id: 3, title: 'Pelayanan Kesehatan Gratis', date: '2026-08-05', time: '08:00 - 14:00', location: 'Halaman Gereja', description: 'Pelayanan kesehatan gratis untuk masyarakat umum.', image: '', category: 'Sosial', registrationLink: '' },
+        { id: 4, title: 'Perayaan Hari Besar', date: '2026-12-25', time: '09:00 - 12:00', location: 'GPdI Imanuel', description: 'Perayaan Natal bersama jemaat.', image: '', category: 'Natal', registrationLink: '' }
       ]
     },
 
@@ -93,9 +92,9 @@ const DB = {
       title: 'Khotbah & Renungan',
       subtitle: 'Firman Tuhan untuk Kehidupan Anda',
       items: [
-        { id: 1, title: 'Kasih yang Tak Berkesudahan', preacher: 'Pdt. Andreas Wijaya', date: '2025-06-29', bibleVerse: '1 Korintus 13:1-13', description: 'Khotbah tentang kasih Allah yang sempurna.', videoUrl: '', audioUrl: '', image: '' },
-        { id: 2, title: 'Berjalan dalam Iman', preacher: 'Pdt. Maria Kusuma', date: '2025-06-22', bibleVerse: 'Ibrani 11:1-6', description: 'Bagaimana berjalan dalam iman di tengah tantangan hidup.', videoUrl: '', audioUrl: '', image: '' },
-        { id: 3, title: 'Kekuatan Doa Syafaat', preacher: 'Ev. Yohanes Pratama', date: '2025-06-15', bibleVerse: 'Yakobus 5:13-18', description: 'Doa syafaat sebagai senjata rohani.', videoUrl: '', audioUrl: '', image: '' }
+        { id: 1, title: 'Kasih yang Tak Berkesudahan', preacher: 'Pdt. ...', date: '2026-06-29', bibleVerse: '1 Korintus 13:1-13', description: 'Khotbah tentang kasih Allah yang sempurna.', videoUrl: '', audioUrl: '', image: '' },
+        { id: 2, title: 'Berjalan dalam Iman', preacher: 'Pdt. ...', date: '2026-06-22', bibleVerse: 'Ibrani 11:1-6', description: 'Bagaimana berjalan dalam iman di tengah tantangan hidup.', videoUrl: '', audioUrl: '', image: '' },
+        { id: 3, title: 'Kekuatan Doa Syafaat', preacher: 'Ev. ...', date: '2026-06-15', bibleVerse: 'Yakobus 5:13-18', description: 'Doa syafaat sebagai senjata rohani.', videoUrl: '', audioUrl: '', image: '' }
       ]
     },
 
@@ -105,11 +104,11 @@ const DB = {
       categories: ['Semua', 'Ibadah', 'Acara', 'Pelayanan Sosial', 'Persekutuan'],
       items: [
         { id: 1, title: 'Ibadah Raya Minggu', category: 'Ibadah', image: '', description: 'Suasana ibadah raya minggu pagi' },
-        { id: 2, title: 'Bakti Sosial', category: 'Pelayanan Sosial', image: '', description: 'Kegiatan bakti sosial di panti asuhan' },
+        { id: 2, title: 'Bakti Sosial', category: 'Pelayanan Sosial', image: '', description: 'Kegiatan bakti sosial' },
         { id: 3, title: 'Persekutuan Pemuda', category: 'Persekutuan', image: '', description: 'Acara persekutuan pemuda bulanan' },
         { id: 4, title: 'Perayaan Paskah', category: 'Acara', image: '', description: 'Kebaktian paskah bersama' },
         { id: 5, title: 'Sekolah Minggu', category: 'Ibadah', image: '', description: 'Anak-anak sekolah minggu sedang bernyanyi' },
-        { id: 6, title: 'Retreat Keluarga', category: 'Acara', image: '', description: 'Retreat keluarga gereja di puncak' }
+        { id: 6, title: 'Persekutuan Doa', category: 'Persekutuan', image: '', description: 'Doa bersama jemaat' }
       ]
     },
 
@@ -118,19 +117,19 @@ const DB = {
       subtitle: 'Bacaan Rohani untuk Pertumbuhan Iman',
       items: [
         {
-          id: 1, title: '5 Cara Memulai Hari dengan Doa', author: 'Pdt. Andreas Wijaya', date: '2025-06-28', category: 'Renungan',
+          id: 1, title: '5 Cara Memulai Hari dengan Doa', author: 'Pdt. ...', date: '2026-06-28', category: 'Renungan',
           excerpt: 'Memulai hari dengan doa adalah kebiasaan yang mengubah hidup.',
           content: 'Doa adalah nafas kehidupan orang percaya. Memulai hari dengan doa bukan hanya tradisi, tetapi kebutuhan rohani yang mendasar.\n\n1. Bangun 15 Menit Lebih Awal - Berikan waktu khusus untuk berbicara dengan Tuhan.\n2. Baca Satu Ayat Alkitab - Renungkan firman Tuhan sebagai fondasi doa.\n3. Bersyukur Terlebih Dahulu - Mulailah doa dengan ucapan syukur.\n4. Doakan Orang Lain - Doakan keluarga, sahabat, dan pemimpin.\n5. Minta Tuntunan - Serahkan rencana hari Anda kepada Tuhan.\n\nIngatlah bahwa doa adalah hubungan pribadi dengan Allah Bapa.',
           image: '', tags: ['doa', 'renungan', 'rohani']
         },
         {
-          id: 2, title: 'Mengenal Karunia Rohani', author: 'Pdt. Maria Kusuma', date: '2025-06-25', category: 'Pengajaran',
+          id: 2, title: 'Mengenal Karunia Rohani', author: 'Pdt. ...', date: '2026-06-25', category: 'Pengajaran',
           excerpt: 'Setiap orang percaya memiliki karunia rohani yang unik.',
           content: 'Karunia Rohani adalah anugerah khusus yang diberikan Roh Kudus kepada setiap orang percaya untuk melayani tubuh Kristus.\n\n1 Korintus 12 mengajarkan bahwa ada berbagai macam karunia, tetapi satu Roh yang sama.\n\nMacam-macam Karunia Rohani:\n- Karunia berkata-kata dengan hikmat\n- Karunia berkata-kata dengan pengetahuan\n- Karunia iman\n- Karunia penyembuhan\n- Karunia mengadakan mujizat\n- Karunia bernubuat\n- Karunia membedakan roh\n\nTemukan karunia Anda dan gunakanlah untuk melayani sesama.',
           image: '', tags: ['karunia rohani', 'pengajaran', 'alkitab']
         },
         {
-          id: 3, title: 'Keluarga Kristen di Era Digital', author: 'Ev. Yohanes Pratama', date: '2025-06-20', category: 'Keluarga',
+          id: 3, title: 'Keluarga Kristen di Era Digital', author: 'Pdt. ...', date: '2026-06-20', category: 'Keluarga',
           excerpt: 'Tantangan dan peluang bagi keluarga Kristen di era digital.',
           content: 'Era digital membawa tantangan sekaligus peluang bagi keluarga Kristen.\n\nTips Keluarga Kristen di Era Digital:\n\n1. Tetapkan Batasan Waktu Layar\n2. Keluarga Berdoa Bersama\n3. Konten Positif\n4. Komunikasi Terbuka\n5. Teladan Orang Tua\n\nTeknologi adalah alat, bukan tujuan. Keluarga Kristen harus bijak menggunakannya.',
           image: '', tags: ['keluarga', 'digital', 'parenting']
@@ -141,13 +140,13 @@ const DB = {
     contact: {
       title: 'Hubungi Kami',
       subtitle: 'Kami Senang Mendengar dari Anda',
-      address: 'Jl. Merdeka No. 123, Jakarta Pusat 10110',
-      phone: '(021) 1234-5678',
-      whatsapp: '6281234567890',
-      email: 'info@gkribethel.org',
-      mapEmbed: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.3!2d106.8!3d-6.2!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNsKwMTInMDAuMCJTIDEwNsKwNDgnMDAuMCJF!5e0!3m2!1sen!2sid!4v1',
+      address: 'V4XF+Q3F, Pasir Garam, Kec. Pangkal Balam, Kota Pangkal Pinang, Bangka Belitung 33172',
+      phone: '0851-9188-6439',
+      whatsapp: '6285191886439',
+      email: 'gpdiimanuelpb@gmail.com',
+      mapEmbed: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3989.3!2d106.1180416!3d-2.1602669!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMsKwMDknMzcuMCJTIDEwNsKwMDcnMDQuMCJF!5e0!3m2!1sid!2sid!4v1',
       operatingHours: [
-        { day: 'Senin - Jumat', hours: '09:00 - 17:00' },
+        { day: 'Senin - Kamis', hours: '19:00 - 20:00' },
         { day: 'Sabtu', hours: '08:00 - 18:00' },
         { day: 'Minggu', hours: '06:00 - 20:00' }
       ]
@@ -156,17 +155,17 @@ const DB = {
     admin: {
       username: 'admin',
       password: 'admin123',
-      email: 'admin@gkribethel.org',
+      email: 'admin@gpdiimanuelpb.org',
       isLoggedIn: false
     },
 
     contactMessages: [],
 
     statistics: {
-      members: 1250,
-      weeklyAttendance: 450,
-      ministries: 12,
-      yearsActive: 40
+      members: 300,
+      weeklyAttendance: 120,
+      ministries: 8,
+      yearsActive: 15
     }
   },
 

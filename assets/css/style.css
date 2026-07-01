@@ -1421,6 +1421,26 @@ input, textarea, select { font-family: inherit; font-size: inherit; }
   transform: translateY(0);
 }
 
+/* Smooth page scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Better selection color */
+::selection {
+  background: var(--secondary);
+  color: var(--primary-dark);
+}
+
+/* Smooth section transitions on load */
+.section {
+  animation: sectionFadeIn 0.5s ease;
+}
+@keyframes sectionFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
 /* ===== PRIVACY & TERMS ==== */
 .page-content {
   padding-top: calc(var(--header-height) + 60px);

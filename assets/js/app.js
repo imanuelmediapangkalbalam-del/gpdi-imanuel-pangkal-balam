@@ -67,6 +67,8 @@ const App = {
     this.loadFooter();
     this.loadHeader();
     this.loadStats();
+    // Observe newly added fade-in elements
+    setTimeout(() => this.observeNewElements(), 100);
   },
 
   loadHeader() {
@@ -124,7 +126,23 @@ const App = {
       </div>
       <div class="about-content">
         <h3>${about.subtitle || about.title}</h3>
-        ${about.content.split('\n').map(p => `<p>${p}</p>`).join('')}
+        ${about.content.split('\n').filter(p => p.trim()).map(p => `<p>${p}</p>`).join('')}
+        ${about.vision ? `
+          <div class="about-vision-mission" style="margin-top:24px">
+            <div class="vision-box" style="background:var(--bg-alt);padding:20px;border-radius:var(--radius);border-left:4px solid var(--secondary);margin-bottom:16px">
+              <h4 style="color:var(--primary);margin-bottom:8px">🎯 Visi</h4>
+              <p>${about.vision}</p>
+            </div>
+            ${about.mission && about.mission.length ? `
+              <div class="mission-box" style="background:var(--bg-alt);padding:20px;border-radius:var(--radius);border-left:4px solid var(--primary)">
+                <h4 style="color:var(--primary);margin-bottom:8px">📋 Misi</h4>
+                <ul style="padding-left:20px">
+                  ${about.mission.map(m => `<li style="margin-bottom:6px">${m}</li>`).join('')}
+                </ul>
+              </div>
+            ` : ''}
+          </div>
+        ` : ''}
       </div>
     `;
   },
@@ -576,7 +594,7 @@ const App = {
 
   // === SCROLL ANIMATIONS ===
   setupScrollAnimations() {
-    const observer = new IntersectionObserver((entries) => {
+    this._observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           entry.target.classList.add('visible');
@@ -584,7 +602,18 @@ const App = {
       });
     }, { threshold: 0.1 });
 
-    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+    // Observe existing elements
+    document.querySelectorAll('.fade-in').forEach(el => this._observer.observe(el));
+  },
+
+  // Call after dynamic content is loaded to observe new elements
+  observeNewElements() {
+    if (this._observer) {
+      document.querySelectorAll('.fade-in:not(.observed)').forEach(el => {
+        this._observer.observe(el);
+        el.classList.add('observed');
+      });
+    }
   },
 
   // === TOAST ===
