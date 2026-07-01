@@ -6,7 +6,7 @@
 
 const DB = {
   _prefix: 'gereja_',
-  _version: 2, // Increment this to reset all data to defaults
+  _version: 3, // Increment this to reset all data to defaults
 
   getVersion() {
     return parseInt(localStorage.getItem(this._prefix + 'version') || '0');
@@ -153,7 +153,7 @@ const DB = {
       phone: '0851-9188-6439',
       whatsapp: '6285191886439',
       email: 'gpdiimanuelpb@gmail.com',
-      mapEmbed: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3989.3!2d106.1180416!3d-2.1602669!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMsKwMDknMzcuMCJTIDEwNsKwMDcnMDQuMCJF!5e0!3m2!1sid!2sid!4v1',
+      mapEmbed: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3987.137279635597!2d106.1226726!3d-2.1005697!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e22c0f82a27d669%3A0xa0e09c4b229d9d2!2sGPdI%20Pangkal%20Balam%20Jemaat%20Imanuel!5e0!3m2!1sid!2sid!4v1782915257088!5m2!1sid!2sid',
       operatingHours: [
         { day: 'Senin - Kamis', hours: '19:00 - 20:00' },
         { day: 'Sabtu', hours: '08:00 - 18:00' },

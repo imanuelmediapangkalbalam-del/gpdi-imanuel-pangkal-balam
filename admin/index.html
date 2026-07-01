@@ -390,6 +390,12 @@
       .stats-grid { grid-template-columns: 1fr; }
       .admin-tabs { overflow-x: auto; white-space: nowrap; }
     }
+
+    /* Toast animation */
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateX(100px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
   </style>
 </head>
 <body>
@@ -401,16 +407,20 @@
       <h1>Panel Admin</h1>
       <p><span id="loginChurchName">GPdI Imanuel Pangkal Balam</span></p>
       <div class="login-error" id="loginError"></div>
-      <form id="loginForm" onsubmit="return Admin.login(event)">
+      <div class="login-forgot" id="loginForgot" style="display:none;color:#27ae60;text-align:center;margin-bottom:16px;font-size:0.9rem;background:rgba(39,174,96,0.1);padding:12px;border-radius:8px;"></div>
+      <form onsubmit="return Admin.login(event)">
         <div class="form-group">
           <label>Username</label>
-          <input type="text" id="username" placeholder="Masukkan username" required autofocus>
+          <input type="text" id="username" required autocomplete="username">
         </div>
         <div class="form-group">
           <label>Password</label>
-          <input type="password" id="password" placeholder="Masukkan password" required>
+          <input type="password" id="password" required autocomplete="current-password">
         </div>
-        <button type="submit" class="btn btn-primary">Masuk →</button>
+        <button type="submit" class="admin-btn" style="width:100%">🔑 Masuk</button>
+        <div style="text-align:center;margin-top:12px">
+          <a href="#" onclick="Admin.resetPassword();return false" style="color:var(--text-muted);font-size:0.85rem;text-decoration:underline">🔒 Lupa Password?</a>
+        </div>
       </form>
       <div style="text-align:center;margin-top:24px;color:#636e72;font-size:0.85rem">
         <a href="../index.html" style="color:#1a3a5c;font-weight:600">← Kembali ke Website</a>
@@ -628,6 +638,25 @@
   <script>
     // ===== ADMIN =====
     const Admin = {
+
+      // === TOAST NOTIFICATION ===
+      toast(message, type = 'success') {
+        const container = document.getElementById('toastContainer') || (() => {
+          const div = document.createElement('div');
+          div.id = 'toastContainer';
+          div.style.cssText = 'position:fixed;top:24px;right:24px;z-index:99999;display:flex;flex-direction:column;gap:12px;max-width:400px';
+          document.body.appendChild(div);
+          return div;
+        })();
+        const toast = document.createElement('div');
+        const bg = type === 'success' ? '#27ae60' : type === 'error' ? '#e74c3c' : '#f39c12';
+        const icon = type === 'success' ? '✅' : type === 'error' ? '❌' : '⚠️';
+        toast.innerHTML = `${icon} ${message}`;
+        toast.style.cssText = `background:${bg};color:white;padding:14px 20px;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,0.2);font-size:0.9rem;animation:toastIn 0.3s ease;cursor:pointer`;
+        toast.onclick = () => toast.remove();
+        container.appendChild(toast);
+        setTimeout(() => { toast.style.opacity = '0'; toast.style.transform = 'translateX(100px)'; toast.style.transition = '0.3s'; setTimeout(() => toast.remove(), 300); }, 3000);
+      },
       currentPage: 'dashboard',
       editingId: null,
 
@@ -851,6 +880,7 @@
       },
 
       heroImageData: null,
+      aboutImageData: null,
 
       saveHero() {
         DB.setHero({
@@ -865,7 +895,7 @@
           overlayOpacity: parseFloat(document.getElementById('heroOpacity').value)
         });
         this.heroImageData = null;
-        alert('✅ Hero section berhasil disimpan!');
+        this.toast('Hero section berhasil disimpan!');
       },
 
       // === ABOUT ===
@@ -884,6 +914,16 @@
           <div class="form-group">
             <label>Konten (dua baris = paragraf baru)</label>
             <textarea id="aboutContent" style="min-height:200px">${this.escHtml(about.content)}</textarea>
+          </div>
+          <div class="form-group">
+            <label>Gambar</label>
+            <div class="admin-image-preview" id="aboutImagePreview" onclick="document.getElementById('aboutImageInput').click()" style="${about.image ? `background-image:url('${about.image}')` : ''}">
+              ${about.image ? '' : '🖼️ Klik untuk upload'}
+            </div>
+            <input type="file" id="aboutImageInput" accept="image/*" style="display:none" onchange="Admin.uploadImage(event, 'aboutImagePreview', (data) => { Admin.aboutImageData = data; })">
+            <div style="font-size:0.8rem;color:#636e72;margin-top:4px">Atau URL gambar:
+              <input type="text" id="aboutImageUrl" value="${this.escAttr(about.image)}" style="margin-top:4px" placeholder="https://...">
+            </div>
           </div>
           <div class="form-group">
             <label>Visi</label>
@@ -918,6 +958,7 @@
         about.title = document.getElementById('aboutTitle').value;
         about.subtitle = document.getElementById('aboutSubtitle').value;
         about.content = document.getElementById('aboutContent').value;
+        about.image = this.aboutImageData || document.getElementById('aboutImageUrl').value || about.image;
         about.vision = document.getElementById('aboutVision').value;
         about.mission = [
           document.getElementById('aboutMission0').value,
@@ -926,7 +967,8 @@
           document.getElementById('aboutMission3').value
         ].filter(v => v);
         DB.setAbout(about);
-        alert('✅ Tentang berhasil disimpan!');
+        this.aboutImageData = null;
+        this.toast('Tentang berhasil disimpan!');
       },
 
       // === SERVICES ===
@@ -1371,7 +1413,7 @@
           { day: 'Minggu', hours: document.getElementById('cntHours2').value }
         ];
         DB.setContact(contact);
-        alert('✅ Kontak berhasil disimpan!');
+        this.toast('Kontak berhasil disimpan!');
       },
 
       // === MESSAGES ===
@@ -1524,7 +1566,7 @@
             whatsapp: document.getElementById('cfgWhatsapp').value
           }
         });
-        alert('✅ Pengaturan berhasil disimpan! Refresh website untuk melihat perubahan.');
+        this.toast('Pengaturan berhasil disimpan! Refresh website.');
       },
 
       savePassword() {
@@ -1533,7 +1575,18 @@
         const newPass = document.getElementById('newPassword').value;
         if (newPass) admin.password = newPass;
         DB.setAdmin(admin);
-        alert('✅ Password berhasil diubah!');
+        this.toast('Password berhasil diubah!');
+      },
+
+      resetPassword() {
+        const defaultPass = 'admin123';
+        const admin = DB.getAdmin();
+        admin.password = defaultPass;
+        DB.setAdmin(admin);
+        document.getElementById('loginForgot').style.display = 'block';
+        document.getElementById('loginForgot').textContent = '🔑 Password direset ke "' + defaultPass + '". Silakan login.';
+        document.getElementById('password').value = '';
+        setTimeout(() => { document.getElementById('loginForgot').style.display = 'none'; }, 5000);
       },
 
       saveStats() {
@@ -1543,7 +1596,7 @@
           ministries: parseInt(document.getElementById('statMinistries').value) || 0,
           yearsActive: parseInt(document.getElementById('statYears').value) || 0
         });
-        alert('✅ Statistik berhasil disimpan!');
+        this.toast('Statistik berhasil disimpan!');
       },
 
       // === DATA ===
@@ -1566,12 +1619,12 @@
           try {
             const data = JSON.parse(e.target.result);
             if (DB.importAll(data)) {
-              alert('✅ Data berhasil diimport! Refresh halaman untuk melihat perubahan.');
+              this.toast('Data berhasil diimport! Refresh halaman.');
             } else {
-              alert('❌ Gagal import data. Format file tidak valid.');
+              this.toast('Gagal import data. Format tidak valid.', 'error');
             }
           } catch(err) {
-            alert('❌ Error: File JSON tidak valid.');
+            this.toast('Error: File JSON tidak valid.', 'error');
           }
         };
         reader.readAsText(file);
@@ -1582,7 +1635,7 @@
         if (confirm('⚠️ PERHATIAN: Apakah Anda yakin ingin menghapus SEMUA data dan mengembalikan ke pengaturan awal? Tindakan ini tidak bisa dibatalkan!')) {
           if (confirm('⚠️ KONFIRMASI: Hapus semua data?')) {
             DB.resetAll();
-            alert('✅ Semua data telah direset. Refresh halaman untuk melihat perubahan.');
+            this.toast('Semua data telah direset. Refresh halaman.');
             this.navigateTo('dashboard');
           }
         }
