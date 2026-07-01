@@ -1,4 +1,4 @@
-# ⛪ GKRI Bethel - Website Gereja Professional
+# ⛪ GPdI Imanuel Pangkal Balam - Website Gereja Professional
 
 Website gereja modern dengan admin panel lengkap, dibangun dengan **vanilla JavaScript** dan **localStorage** untuk penyimpanan data. Siap di-deploy ke **GitHub Pages** tanpa perlu backend server!
 
@@ -34,48 +34,25 @@ Website gereja modern dengan admin panel lengkap, dibangun dengan **vanilla Java
 - **Import/Export Data** - Backup dan restore data JSON
 - **Reset Data** - Kembalikan ke pengaturan awal
 
-## 🚀 Cara Deploy ke GitHub Pages
+## 🚀 Deploy ke GitHub Pages
 
-### 1. Buat Repository GitHub
+Website sudah ter-deploy secara otomatis ke:
+**https://imanuelmediapangkalbalam-del.github.io/gpdi-imanuel-pangkal-balam/**
 
-```bash
-git init
-git add .
-git commit -m "Initial commit: GKRI Bethel Church Website"
-```
+### Akses Admin Panel
 
-Buat repository baru di GitHub (misalnya `gereja-bethel`), lalu:
-
-```bash
-git remote add origin https://github.com/username/gereja-bethel.git
-git branch -M main
-git push -u origin main
-```
-
-### 2. Aktifkan GitHub Pages
-
-1. Buka repository di GitHub
-2. **Settings** → **Pages**
-3. Source: **Deploy from a branch**
-4. Branch: **main**, folder: **/(root)**
-5. Klik **Save**
-
-Website akan live di: `https://username.github.io/gereja-bethel/`
-
-### 3. Akses Admin Panel
-
-Buka `https://username.github.io/gereja-bethel/admin/`
+Buka: https://imanuelmediapangkalbalam-del.github.io/gpdi-imanuel-pangkal-balam/admin/
 
 **Login Default:**
 - **Username:** `admin`
 - **Password:** `admin123`
 
-> ⚠️ **PENTING:** Ganti password segera setelah pertama kali login!
+> ⚠️ **PENTING:** Ganti password segera setelah pertama kali login melalui admin panel!
 
 ## 📁 Struktur Folder
 
 ```
-gereja-kristen/
+gpdi-imanuel-pangkal-balam/
 ├── index.html              # Halaman utama website
 ├── 404.html                # Fallback GitHub Pages
 ├── README.md               # Dokumentasi
@@ -98,24 +75,6 @@ gereja-kristen/
 - **JavaScript ES6+** - Vanilla JS (no framework)
 - **localStorage** - Penyimpanan data di browser
 - **Google Fonts** - Inter font family
-
-## 📝 Custom Domain (Opsional)
-
-1. Di repository Settings → Pages, masukkan custom domain
-2. Buat file `CNAME` di root dengan isi domain Anda
-3. Atur DNS di penyedia domain (CNAME record ke `username.github.io`)
-
-## 🔧 Pengembangan Lokal
-
-Jalankan langsung dengan browser (buka `index.html`) atau gunakan live server:
-
-```bash
-# Python
-python -m http.server 8000
-
-# Node (http-server)
-npx http-server .
-```
 
 ## 📄 Lisensi
 
