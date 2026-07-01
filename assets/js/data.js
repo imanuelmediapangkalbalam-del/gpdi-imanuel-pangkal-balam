@@ -6,6 +6,15 @@
 
 const DB = {
   _prefix: 'gereja_',
+  _version: 2, // Increment this to reset all data to defaults
+
+  getVersion() {
+    return parseInt(localStorage.getItem(this._prefix + 'version') || '0');
+  },
+
+  setVersion() {
+    localStorage.setItem(this._prefix + 'version', this._version.toString());
+  },
 
   // === DEFAULT DATA ===
   defaults: {
@@ -171,12 +180,25 @@ const DB = {
 
   // === INITIALIZATION ===
   init() {
+    // Check version - if mismatch, reset all data
+    const storedVersion = this.getVersion();
+    if (storedVersion !== this._version) {
+      console.log('📦 Data version mismatch, resetting to defaults');
+      // Remove only our prefixed keys
+      Object.keys(localStorage).forEach(key => {
+        if (key.startsWith(this._prefix)) {
+          localStorage.removeItem(key);
+        }
+      });
+      this.setVersion();
+    }
+
     for (const [key, value] of Object.entries(this.defaults)) {
       if (!localStorage.getItem(this._prefix + key)) {
         this.set(key, value);
       }
     }
-    console.log('✅ Database initialized');
+    console.log('✅ Database initialized (v' + this._version + ')');
   },
 
   // === GENERIC CRUD ===
