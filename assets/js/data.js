@@ -40,7 +40,11 @@ const DB = {
       },
       maintenanceMode: false,
       theme: 'light',
-      googleAnalyticsId: ''
+      googleAnalyticsId: '',
+      googleOAuth: {
+        clientId: '', // Set your Google Client ID here
+        enabled: false
+      }
     },
 
     hero: {

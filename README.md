@@ -30,6 +30,7 @@ Website gereja modern dengan admin panel lengkap, dibangun dengan **vanilla Java
 - **Kontak** - Edit informasi kontak dan jam operasional
 - **Pesan Masuk** - Lihat dan kelola pesan dari pengunjung
 - **Pengaturan Website** - Nama, warna, tema, sosial media
+- **Google OAuth Login** - Login dengan akun Google
 - **Mode Maintenance** - Aktifkan/nonaktifkan
 - **Import/Export Data** - Backup dan restore data JSON
 - **Reset Data** - Kembalikan ke pengaturan awal
@@ -48,6 +49,34 @@ Buka: https://imanuelmediapangkalbalam-del.github.io/gpdi-imanuel-pangkal-balam/
 - **Password:** `admin123`
 
 > ⚠️ **PENTING:** Ganti password segera setelah pertama kali login melalui admin panel!
+
+## 🔐 Setup Google OAuth Login
+
+Untuk mengaktifkan login dengan Google di admin panel:
+
+### 1. Buat Project di Google Cloud Console
+1. Buka [Google Cloud Console](https://console.cloud.google.com/)
+2. Buat project baru atau pilih project existing
+3. Aktifkan **Google Identity Services API**
+
+### 2. Buat OAuth 2.0 Client ID
+1. Buka **APIs & Services** → **Credentials**
+2. Klik **Create Credentials** → **OAuth client ID**
+3. Application type: **Web application**
+4. Authorized JavaScript origins:
+   - `https://imanuelmediapangkalbalam-del.github.io`
+   - `http://localhost:8000` (untuk development)
+5. Authorized redirect URIs:
+   - `https://imanuelmediapangkalbalam-del.github.io/gpdi-imanuel-pangkal-balam/admin/`
+6. Simpan dan copy **Client ID**
+
+### 3. Konfigurasi di Admin Panel
+1. Login ke admin panel dengan username/password default
+2. Buka **Pengaturan** → **Google OAuth Login**
+3. Masukkan **Google Client ID** yang sudah didapat
+4. Centang **Aktifkan Google Login**
+4. Klik **Simpan Pengaturan**
+5. Refresh halaman login - tombol "Lanjutkan dengan Google" akan muncul
 
 ## 📁 Struktur Folder
 
@@ -74,6 +103,7 @@ gpdi-imanuel-pangkal-balam/
 - **CSS3** - Custom properties, grid, flexbox, animasi
 - **JavaScript ES6+** - Vanilla JS (no framework)
 - **localStorage** - Penyimpanan data di browser
+- **Google Identity Services** - OAuth 2.0 login
 - **Google Fonts** - Inter font family
 
 ## 📄 Lisensi
