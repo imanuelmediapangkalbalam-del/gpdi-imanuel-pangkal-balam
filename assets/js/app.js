@@ -594,27 +594,38 @@ const App = {
 
   // === SCROLL ANIMATIONS ===
   setupScrollAnimations() {
-    this._observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-        }
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    
+      this._observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            this._observer.unobserve(entry.target);
+          }
+        });
+      }, { 
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
       });
-    }, { threshold: 0.1 });
 
-    // Observe existing elements
-    document.querySelectorAll('.fade-in').forEach(el => this._observer.observe(el));
-  },
-
-  // Call after dynamic content is loaded to observe new elements
-  observeNewElements() {
-    if (this._observer) {
-      document.querySelectorAll('.fade-in:not(.observed)').forEach(el => {
+      // Observe all reveal elements
+            document.querySelectorAll('.reveal, .reveal-up, .reveal-left, .reveal-right, .reveal-scale').forEach(el => {
         this._observer.observe(el);
-        el.classList.add('observed');
       });
-    }
-  },
+    
+      // Also observe legacy fade-in for backward compatibility
+      document.querySelectorAll('.fade-in').forEach(el => this._observer.observe(el));
+    },
+
+    // Call after dynamic content is loaded to observe new elements
+    observeNewElements() {
+      if (this._observer) {
+        document.querySelectorAll('.reveal:not(.observed), .reveal-left:not(.observed), .reveal-right:not(.observed), .reveal-scale:not(.observed), .fade-in:not(.observed)').forEach(el => {
+          this._observer.observe(el);
+          el.classList.add('observed');
+        });
+      }
+    },
 
   // === TOAST ===
   showToast(message, type = 'info') {

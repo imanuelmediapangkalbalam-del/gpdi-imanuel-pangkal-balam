@@ -10,162 +10,191 @@
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
+  <!-- Skip link for accessibility -->
+  <a href="#main-content" class="skip-link">Lewati ke konten utama</a>
 
   <!-- ===== HEADER ===== -->
-  <header class="header">
+  <header class="header sticky top-0 z-sticky bg-elevated/95 backdrop-blur-sm border-b border-border" role="banner">
     <div class="container">
-      <a href="#home" class="logo">
+      <a href="#home" class="logo flex items-center gap-3" aria-label="GPdI Imanuel Pangkal Balam - Beranda">
         <span style="font-size:1.5rem">✝️</span>
-        <span>GPdI Imanuel</span>
+        <span class="font-serif text-xl font-bold">GPdI Imanuel</span>
       </a>
-      <nav>
-        <ul class="nav-list">
-          <li><a href="#home" class="active">Beranda</a></li>
-          <li><a href="#about">Tentang</a></li>
-          <li><a href="#services">Ibadah</a></li>
-          <li><a href="#events">Acara</a></li>
-          <li><a href="#sermons">Khotbah</a></li>
-          <li><a href="#gallery">Galeri</a></li>
-          <li><a href="#blog">Blog</a></li>
-          <li><a href="#contact">Kontak</a></li>
+      <nav class="nav" role="navigation" aria-label="Navigasi utama">
+        <ul class="nav-list flex items-center gap-1 list-none">
+          <li><a href="#home" class="active btn btn-ghost btn-sm px-4 py-2">Beranda</a></li>
+          <li><a href="#about" class="btn btn-ghost btn-sm px-4 py-2">Tentang</a></li>
+          <li><a href="#services" class="btn btn-ghost btn-sm px-4 py-2">Ibadah</a></li>
+          <li><a href="#events" class="btn btn-ghost btn-sm px-4 py-2">Acara</a></li>
+          <li><a href="#sermons" class="btn btn-ghost btn-sm px-4 py-2">Khotbah</a></li>
+          <li><a href="#gallery" class="btn btn-ghost btn-sm px-4 py-2">Galeri</a></li>
+          <li><a href="#blog" class="btn btn-ghost btn-sm px-4 py-2">Blog</a></li>
+          <li><a href="#contact" class="btn btn-ghost btn-sm px-4 py-2">Kontak</a></li>
           <li>
-            <button class="theme-toggle" onclick="App.toggleTheme()" title="Toggle Theme">🌙</button>
+            <button class="theme-toggle btn btn-ghost btn-icon btn-sm p-2" onclick="App.toggleTheme()" title="Toggle Theme" aria-label="Ganti tema">🌙</button>
           </li>
         </ul>
       </nav>
-      <button class="nav-toggle" aria-label="Toggle Menu">
-        <span></span>
-        <span></span>
-        <span></span>
+      <button class="nav-toggle btn btn-ghost btn-icon p-2 md:hidden" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span class="block w-6 h-0.5 bg-text transition-all"></span>
+        <span class="block w-6 h-0.5 bg-text transition-all mt-1"></span>
+        <span class="block w-6 h-0.5 bg-text transition-all mt-1"></span>
       </button>
+    </div>
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="mobile-menu hidden md:hidden bg-elevated border-t border-border px-4 py-4">
+      <nav class="flex flex-col gap-2">
+        <a href="#home" class="btn btn-ghost btn-sm justify-start px-4 py-3">Beranda</a>
+        <a href="#about" class="btn btn-ghost btn-sm justify-start px-4 py-3">Tentang</a>
+        <a href="#services" class="btn btn-ghost btn-sm justify-start px-4 py-3">Ibadah</a>
+        <a href="#events" class="btn btn-ghost btn-sm justify-start px-4 py-3">Acara</a>
+        <a href="#sermons" class="btn btn-ghost btn-sm justify-start px-4 py-3">Khotbah</a>
+        <a href="#gallery" class="btn btn-ghost btn-sm justify-start px-4 py-3">Galeri</a>
+        <a href="#blog" class="btn btn-ghost btn-sm justify-start px-4 py-3">Blog</a>
+        <a href="#contact" class="btn btn-ghost btn-sm justify-start px-4 py-3">Kontak</a>
+      </nav>
     </div>
   </header>
 
+  <main id="main-content" role="main">
+
   <!-- ===== HERO ===== -->
-  <section id="home" class="hero">
+  <section id="home" class="hero relative min-h-screen flex items-center justify-center overflow-hidden" aria-labelledby="hero-title">
     <!-- Hero content loaded dynamically -->
   </section>
 
   <!-- ===== ABOUT ===== -->
-  <section id="about" class="section section-alt">
+  <section id="about" class="section section-alt reveal" aria-labelledby="about-title">
     <div class="container">
-      <div class="section-header">
-        <h2 data-db="about.title">Tentang GPdI Imanuel</h2>
-        <p data-db="about.subtitle">Sejarah & Visi Kami</p>
+      <div class="section-header text-center mb-12 reveal-left delay-1">
+        <h2 id="about-title" data-db="about.title" class="mb-4">Tentang GPdI Imanuel</h2>
+        <p data-db="about.subtitle" class="lead text-muted">Sejarah & Visi Kami</p>
       </div>
-      <div class="about-grid fade-in"></div>
-      <div class="about-stats fade-in"></div>
+      <div class="about-grid grid grid-cols-1 md:grid-cols-2 gap-8"></div>
+      <div class="about-stats grid grid-cols-2 md:grid-cols-4 gap-6 mt-12 reveal-up delay-2"></div>
     </div>
   </section>
 
   <!-- ===== STAFF ===== -->
-  <section class="section">
+  <section class="section reveal" aria-labelledby="staff-title">
     <div class="container">
-      <div class="section-header">
-        <h2>Tim Pelayanan</h2>
-        <p>Melayani Bersama untuk Kemuliaan Tuhan</p>
+      <div class="section-header text-center mb-12 reveal-left">
+        <h2 id="staff-title" class="mb-4">Tim Pelayanan</h2>
+        <p class="lead text-muted">Melayani Bersama untuk Kemuliaan Tuhan</p>
       </div>
-      <div class="staff-grid"></div>
+      <div class="staff-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8"></div>
     </div>
   </section>
 
   <!-- ===== SERVICES ===== -->
-  <section id="services" class="section section-alt">
+  <section id="services" class="section section-alt reveal" aria-labelledby="services-title">
     <div class="container">
-      <div class="section-header">
-        <h2>Jadwal Ibadah</h2>
-        <p>Mari Bergabung dalam Ibadah Kami</p>
+      <div class="section-header text-center mb-12 reveal-left">
+        <h2 id="services-title" class="mb-4">Jadwal Ibadah</h2>
+        <p class="lead text-muted">Mari Bergabung dalam Ibadah Kami</p>
       </div>
-      <div class="services-grid"></div>
+      <div class="services-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
     </div>
   </section>
 
   <!-- ===== EVENTS ===== -->
-  <section id="events" class="section">
+  <section id="events" class="section reveal" aria-labelledby="events-title">
     <div class="container">
-      <div class="section-header">
-        <h2>Acara & Kegiatan</h2>
-        <p>Ikut Serta dalam Setiap Momen Berkat</p>
+      <div class="section-header text-center mb-12 reveal-left">
+        <h2 id="events-title" class="mb-4">Acara & Kegiatan</h2>
+        <p class="lead text-muted">Ikut Serta dalam Setiap Momen Berkat</p>
       </div>
-      <div class="events-grid"></div>
+      <div class="events-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
     </div>
   </section>
 
   <!-- ===== SERMONS ===== -->
-  <section id="sermons" class="section section-alt">
+  <section id="sermons" class="section section-alt reveal" aria-labelledby="sermons-title">
     <div class="container">
-      <div class="section-header">
-        <h2>Khotbah & Renungan</h2>
-        <p>Firman Tuhan untuk Kehidupan Anda</p>
+      <div class="section-header text-center mb-12 reveal-left">
+        <h2 id="sermons-title" class="mb-4">Khotbah & Renungan</h2>
+        <p class="lead text-muted">Firman Tuhan untuk Kehidupan Anda</p>
       </div>
-      <div class="sermons-grid"></div>
+      <div class="sermons-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
     </div>
   </section>
 
   <!-- ===== GALLERY ===== -->
-  <section id="gallery" class="section">
+  <section id="gallery" class="section reveal" aria-labelledby="gallery-title">
     <div class="container">
-      <div class="section-header">
-        <h2>Galeri Foto</h2>
-        <p>Potret Kebersamaan Keluarga Allah</p>
+      <div class="section-header text-center mb-8 reveal-left">
+        <h2 id="gallery-title" class="mb-4">Galeri Foto</h2>
+        <p class="lead text-muted">Potret Kebersamaan Keluarga Allah</p>
       </div>
-      <div class="gallery-filters"></div>
-      <div class="gallery-grid"></div>
+      <div class="gallery-filters flex flex-wrap justify-center gap-2 mb-10" role="tablist" aria-label="Filter galeri"></div>
+      <div class="gallery-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
     </div>
   </section>
 
   <!-- ===== BLOG ===== -->
-  <section id="blog" class="section section-alt">
+  <section id="blog" class="section section-alt reveal" aria-labelledby="blog-title">
     <div class="container">
-      <div class="section-header">
-        <h2>Artikel & Renungan</h2>
-        <p>Bacaan Rohani untuk Pertumbuhan Iman</p>
+      <div class="section-header text-center mb-12 reveal-left">
+        <h2 id="blog-title" class="mb-4">Artikel & Renungan</h2>
+        <p class="lead text-muted">Bacaan Rohani untuk Pertumbuhan Iman</p>
       </div>
-      <div class="blog-grid"></div>
+      <div class="blog-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
     </div>
   </section>
 
   <!-- ===== CONTACT ===== -->
-  <section id="contact" class="section">
+  <section id="contact" class="section reveal" aria-labelledby="contact-title">
     <div class="container">
-      <div class="section-header">
-        <h2>Hubungi Kami</h2>
-        <p>Kami Senang Mendengar dari Anda</p>
+      <div class="section-header text-center mb-12 reveal-left">
+        <h2 id="contact-title" class="mb-4">Hubungi Kami</h2>
+        <p class="lead text-muted">Kami Senang Mendengar dari Anda</p>
       </div>
-      <div class="contact-grid">
-        <div class="contact-info"></div>
-        <form class="contact-form" id="contactForm">
-          <div class="form-row">
-            <div class="form-group">
-              <label for="name">Nama Lengkap <span class="required">*</span></label>
-              <input type="text" id="name" name="name" placeholder="Masukkan nama Anda" required>
-            </div>
-            <div class="form-group">
-              <label for="email">Email <span class="required">*</span></label>
-              <input type="email" id="email" name="email" placeholder="Masukkan email Anda" required>
+      <div class="contact-grid grid grid-cols-1 lg:grid-cols-12 gap-10">
+        <div class="lg:col-span-5">
+          <div class="contact-info p-8 bg-elevated border border-border rounded-2xl shadow-md h-fit sticky top-24">
+            <h3 class="text-2xl font-bold text-primary mb-2" data-db="contact.title">Informasi Kontak</h3>
+            <p data-db="contact.subtitle" class="text-muted mb-8">Kami siap melayani kebutuhan rohani Anda</p>
+            <div class="contact-details flex flex-col gap-5" data-db="contact.details"></div>
+            <div class="contact-hours mt-8 pt-8 border-t border-border">
+              <h4 class="font-semibold text-text mb-4">Jam Operasional</h4>
+              <ul class="footer-hours flex flex-col gap-2"></ul>
             </div>
           </div>
-          <div class="form-row">
-            <div class="form-group">
-              <label for="phone">Telepon</label>
-              <input type="tel" id="phone" name="phone" placeholder="Masukkan nomor telepon">
+        </div>
+        <div class="lg:col-span-7">
+          <form class="contact-form bg-elevated border border-border rounded-2xl shadow-md p-8" id="contactForm" novalidate>
+            <div class="form-row grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div class="form-group">
+                <label for="name" class="form-label">Nama Lengkap <span class="required" aria-hidden="true">*</span></label>
+                <input type="text" id="name" name="name" class="form-input" placeholder="Masukkan nama Anda" required aria-required="true">
+              </div>
+              <div class="form-group">
+                <label for="email" class="form-label">Email <span class="required" aria-hidden="true">*</span></label>
+                <input type="email" id="email" name="email" class="form-input" placeholder="Masukkan email Anda" required aria-required="true">
+              </div>
+            </div>
+            <div class="form-row grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div class="form-group">
+                <label for="phone" class="form-label">Telepon</label>
+                <input type="tel" id="phone" name="phone" class="form-input" placeholder="Masukkan nomor telepon">
+              </div>
+              <div class="form-group">
+                <label for="subject" class="form-label">Subjek</label>
+                <input type="text" id="subject" name="subject" class="form-input" placeholder="Subjek pesan">
+              </div>
             </div>
             <div class="form-group">
-              <label for="subject">Subjek</label>
-              <input type="text" id="subject" name="subject" placeholder="Subjek pesan">
+              <label for="message" class="form-label">Pesan <span class="required" aria-hidden="true">*</span></label>
+              <textarea id="message" name="message" class="form-textarea" placeholder="Tulis pesan Anda..." required aria-required="true"></textarea>
             </div>
-          </div>
-          <div class="form-group">
-            <label for="message">Pesan <span class="required">*</span></label>
-            <textarea id="message" name="message" placeholder="Tulis pesan Anda..." required></textarea>
-          </div>
-          <button type="submit" class="btn btn-primary btn-block">
-            Kirim Pesan →
-          </button>
-        </form>
+            <button type="submit" class="btn btn-primary btn-block btn-lg form-submit mt-2">
+              Kirim Pesan &rarr;
+            </button>
+          </form>
+        </div>
       </div>
     </div>
   </section>
@@ -173,68 +202,90 @@
   <!-- ===== MAP ===== -->
   <section class="map-section">
     <div class="container">
-      <div class="map-container">
-        <iframe src="about:blank" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <div class="map-container rounded-2xl overflow-hidden shadow-xl">
+        <iframe src="about:blank" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Lokasi GPdI Imanuel Pangkal Balam"></iframe>
       </div>
     </div>
   </section>
 
   <!-- ===== FOOTER ===== -->
-  <footer class="footer">
+  <footer class="footer" role="contentinfo">
     <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <h3>✝️ GPdI Imanuel Pangkal Balam</h3>
-          <p>Gereja Pantekosta yang mengasihi Tuhan, melayani sesama, dan memberkati bangsa. Marilah kita bertumbuh bersama dalam iman dan kasih Kristus.</p>
-          <div class="footer-social"></div>
+      <div class="footer-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 mb-12">
+        <div class="footer-brand lg:col-span-2 max-w-xs">
+          <h3 class="text-xl font-bold text-white mb-4 flex items-center gap-3">✝️ GPdI Imanuel Pangkal Balam</h3>
+          <p class="text-sm text-neutral-400 leading-relaxed mb-6">Gereja Pantekosta yang mengasihi Tuhan, melayani sesama, dan memberkati bangsa. Marilah kita bertumbuh bersama dalam iman dan kasih Kristus.</p>
+          <div class="footer-social flex gap-3" data-db="footer.social"></div>
         </div>
         <div>
-          <h4>Tautan</h4>
-          <ul class="footer-links">
-            <li><a href="#home">Beranda</a></li>
-            <li><a href="#about">Tentang</a></li>
-            <li><a href="#services">Jadwal Ibadah</a></li>
-            <li><a href="#events">Acara</a></li>
-            <li><a href="#blog">Blog</a></li>
-            <li><a href="#contact">Kontak</a></li>
+          <h4 class="footer-title text-lg font-semibold text-white mb-4">Tautan</h4>
+          <ul class="footer-links flex flex-col gap-3">
+            <li><a href="#home" class="footer-link text-neutral-400 hover:text-gold-400 transition-colors">Beranda</a></li>
+            <li><a href="#about" class="footer-link text-neutral-400 hover:text-gold-400 transition-colors">Tentang</a></li>
+            <li><a href="#services" class="footer-link text-neutral-400 hover:text-gold-400 transition-colors">Jadwal Ibadah</a></li>
+            <li><a href="#events" class="footer-link text-neutral-400 hover:text-gold-400 transition-colors">Acara</a></li>
+            <li><a href="#blog" class="footer-link text-neutral-400 hover:text-gold-400 transition-colors">Blog</a></li>
+            <li><a href="#contact" class="footer-link text-neutral-400 hover:text-gold-400 transition-colors">Kontak</a></li>
           </ul>
         </div>
         <div>
-          <h4>Pelayanan</h4>
-          <ul class="footer-links">
-            <li><a href="#sermons">Khotbah</a></li>
-            <li><a href="#gallery">Galeri</a></li>
-            <li><a href="#services">Sekolah Minggu</a></li>
-            <li><a href="#events">Pemuda</a></li>
-            <li><a href="#contact">Doa & Konseling</a></li>
+          <h4 class="footer-title text-lg font-semibold text-white mb-4">Pelayanan</h4>
+          <ul class="footer-links flex flex-col gap-3">
+            <li><a href="#sermons" class="footer-link text-neutral-400 hover:text-gold-400 transition-colors">Khotbah</a></li>
+            <li><a href="#gallery" class="footer-link text-neutral-400 hover:text-gold-400 transition-colors">Galeri</a></li>
+            <li><a href="#services" class="footer-link text-neutral-400 hover:text-gold-400 transition-colors">Sekolah Minggu</a></li>
+            <li><a href="#events" class="footer-link text-neutral-400 hover:text-gold-400 transition-colors">Pemuda</a></li>
+            <li><a href="#contact" class="footer-link text-neutral-400 hover:text-gold-400 transition-colors">Doa & Konseling</a></li>
           </ul>
         </div>
         <div>
-          <h4>Jam Operasional</h4>
-          <ul class="footer-hours"></ul>
+          <h4 class="footer-title text-lg font-semibold text-white mb-4">Jam Operasional</h4>
+          <ul class="footer-hours flex flex-col gap-2"></ul>
         </div>
       </div>
-      <div class="footer-bottom">
-        <span>© <span class="footer-year">2026</span> GPdI Imanuel Pangkal Balam. All rights reserved.</span>
-        <span>Made with ❤️ by <a href="https://github.com" target="_blank">DnoCodeX</a> | <a href="#" onclick="event.preventDefault();App.showModal('Kebijakan Privasi','<p>Kebijakan privasi gereja kami melindungi data pribadi Anda. Informasi yang Anda berikan hanya digunakan untuk keperluan pelayanan gereja.</p>')">Kebijakan Privasi</a></span>
+      <div class="footer-bottom flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left pt-8 border-t border-neutral-800">
+        <span class="footer-copyright text-sm text-neutral-500">© <span class="footer-year">2026</span> GPdI Imanuel Pangkal Balam. All rights reserved.</span>
+        <span class="footer-credit text-sm text-neutral-500">Made with ❤️ by <a href="https://github.com" target="_blank" class="footer-legal-link text-neutral-400 hover:text-gold-400 transition-colors">DnoCodeX</a> | <a href="#" onclick="event.preventDefault();App.showModal('Kebijakan Privasi','<p>Kebijakan privasi gereja kami melindungi data pribadi Anda. Informasi yang Anda berikan hanya digunakan untuk keperluan pelayanan gereja.</p>')" class="footer-legal-link text-neutral-400 hover:text-gold-400 transition-colors">Kebijakan Privasi</a></span>
       </div>
     </div>
   </footer>
 
   <!-- ===== MODAL ===== -->
-  <div class="modal-overlay" onclick="if(event.target===this){this.classList.remove('active');document.body.style.overflow='auto'}">
-    <div class="modal">
-      <button class="modal-close" onclick="this.closest('.modal-overlay').classList.remove('active');document.body.style.overflow='auto'">✕</button>
-      <h2 class="modal-title"></h2>
-      <div class="modal-body"></div>
+  <div class="modal-overlay fixed inset-0 z-modal-back bg-black/60 backdrop-blur-sm opacity-0 invisible transition-all duration-300" onclick="if(event.target===this){this.classList.remove('active');document.body.style.overflow='auto'}" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 scale-95 z-modal w-full max-w-lg max-h-[90vh] bg-elevated border border-border rounded-2xl shadow-2xl overflow-hidden opacity-0 invisible transition-all duration-300 flex flex-col">
+      <div class="modal-header flex items-center justify-between p-6 border-b border-border">
+        <h2 id="modal-title" class="modal-title font-sans text-xl font-semibold text-text"></h2>
+        <button class="modal-close btn btn-ghost btn-icon" onclick="this.closest('.modal-overlay').classList.remove('active');document.body.style.overflow='auto'" aria-label="Tutup modal">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body p-6 overflow-y-auto flex-1"></div>
+      <div class="modal-footer flex items-center justify-end gap-3 p-4 border-t border-border bg-muted">
+        <button class="btn btn-secondary" onclick="this.closest('.modal-overlay').classList.remove('active');document.body.style.overflow='auto'">Tutup</button>
+      </div>
     </div>
   </div>
 
   <!-- ===== BACK TO TOP ===== -->
-  <button class="back-to-top" title="Kembali ke atas">↑</button>
+  <button class="back-to-top fixed bottom-6 right-6 z-fixed btn btn-primary btn-icon rounded-full shadow-lg opacity-0 invisible transition-all duration-300" title="Kembali ke atas" aria-label="Kembali ke atas">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
 
   <!-- ===== ADMIN LINK ===== -->
-  <a href="admin/" class="admin-link" title="Admin Panel">⚙️</a>
+  <a href="admin/" class="admin-link fixed bottom-6 right-16 z-fixed btn btn-gold btn-icon rounded-full shadow-lg" title="Admin Panel" aria-label="Panel Admin">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="3"></circle>
+      <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+    </svg>
+  </a>
+
+  <!-- ===== TOAST CONTAINER ===== -->
+  <div class="toast-container fixed bottom-6 right-6 z-toast flex flex-col gap-3 pointer-events-none" aria-live="polite" aria-label="Notifikasi"></div>
 
   <!-- ===== SCRIPTS ===== -->
   <script src="assets/js/data.js"></script>
